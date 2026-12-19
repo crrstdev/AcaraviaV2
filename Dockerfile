@@ -1,8 +1,8 @@
 FROM node:22-alpine AS builder
 WORKDIR /app
 
-COPY package*.json ./
-RUN npm ci
+COPY package.json ./
+RUN npm install
 
 COPY . .
 RUN npm run build
@@ -13,16 +13,11 @@ WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=3000
 
-COPY package*.json ./
-RUN npm ci --omit=dev && npm install tsx
+COPY package.json ./
+RUN npm install --omit=dev && npm install tsx
 
 COPY --from=builder /app/dist ./dist
-COPY --from=builder /app/server ./server
 COPY --from=builder /app/server.ts ./server.ts
-COPY --from=builder /app/src/lib ./src/lib
-COPY --from=builder /app/src/types ./src/types
-
-RUN mkdir -p /app/data /app/uploads
 
 EXPOSE 3000
 
