@@ -1,0 +1,44 @@
+services:
+  app:
+    build: .
+    container_name: acaravia-web
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - SQLITE_DB_PATH=/app/data/acaravia.db
+      - JWT_SECRET=${JWT_SECRET:-change-this-in-production}
+      - ADMIN_PASSCODE=${ADMIN_PASSCODE:-}
+      - MIDTRANS_SERVER_KEY=${MIDTRANS_SERVER_KEY:-}
+      - MIDTRANS_CLIENT_KEY=${MIDTRANS_CLIENT_KEY:-}
+      - MINIO_ENDPOINT=minio
+      - MINIO_PORT=9000
+      - MINIO_ACCESS_KEY=${MINIO_ACCESS_KEY:-acaraviaadmin}
+      - MINIO_SECRET_KEY=${MINIO_SECRET_KEY:-acaraviasecret}
+      - MINIO_BUCKET=acaravia-media
+    volumes:
+      - acaravia_data:/app/data
+      - acaravia_uploads:/app/uploads
+    depends_on:
+      - minio
+    restart: unless-stopped
+
+  minio:
+    image: minio/minio:latest
+    container_name: acaravia-minio
+    command: server /data --console-address ":9001"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      - MINIO_ROOT_USER=${MINIO_ACCESS_KEY:-acaraviaadmin}
+      - MINIO_ROOT_PASSWORD=${MINIO_SECRET_KEY:-acaraviasecret}
+    volumes:
+      - minio_data:/data
+    restart: unless-stopped
+
+volumes:
+  acaravia_data:
+  acaravia_uploads:
+  minio_data:

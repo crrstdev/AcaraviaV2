@@ -1,0 +1,6 @@
+{
+  "name": "ACARAVIA.COM — Creative Production & Multimedia Booking Platform",
+  "description": "Capture Every Moment. Create Every Story. Marketplace booking untuk jasa produksi multimedia, fotografi, videografi, drone, live streaming, dan penyewaan peralatan produksi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

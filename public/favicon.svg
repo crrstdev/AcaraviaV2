@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="acvFavGrad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06B6D4" />
+      <stop offset="35%" stop-color="#3B82F6" />
+      <stop offset="70%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#EC4899" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#050507" />
+  <circle cx="32" cy="32" r="24" stroke="url(#acvFavGrad)" stroke-width="2.5" opacity="0.9" />
+  <path d="M32 13L47 47H40.2L32 27.6L23.8 47H17L32 13Z" fill="url(#acvFavGrad)" />
+  <path d="M23.5 38.5H40.5" stroke="#050507" stroke-width="3.2" stroke-linecap="round" />
+  <path d="M25.5 38.5H38.5" stroke="url(#acvFavGrad)" stroke-width="1.6" stroke-linecap="round" />
+  <path d="M32 8V14M56 32H50M32 56V50M8 32H14" stroke="url(#acvFavGrad)" stroke-width="1.6" stroke-linecap="round" opacity="0.65" />
+</svg>
