@@ -19,8 +19,8 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const distDir = path.resolve(import.meta.dirname, 'dist');
+          const srcAssets = path.resolve(import.meta.dirname, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
@@ -31,13 +31,41 @@ export default defineConfig(() => {
     // Pre-bundle pre-installed React hook libraries at boot so lazy discovery
     // with HMR disabled cannot split React across mismatched .vite/deps hashes.
     optimizeDeps: {
-      include: ['react', 'react-dom', 'react-dom/client', 'lucide-react'],
+      include: [
+        'react',
+        'react-dom',
+        'react-dom/client',
+        'lucide-react',
+        'framer-motion',
+        'motion-dom',
+        'motion-utils',
+      ],
     },
     resolve: {
-      dedupe: ['react', 'react-dom'],
+      dedupe: ['react', 'react-dom', 'framer-motion', 'motion-dom', 'motion-utils'],
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(import.meta.dirname, '.'),
+        'motion-dom': path.resolve(import.meta.dirname, 'node_modules/motion-dom'),
+        'motion-utils': path.resolve(import.meta.dirname, 'node_modules/motion-utils'),
       },
+    },
+    build: {
+      chunkSizeWarningLimit: 600,
+      rolldownOptions: {
+        output: {
+          codeSplitting: {
+            groups: [
+              {name: 'vendor-react', test: /node_modules[\\/](react|react-dom|react-router)/},
+              {name: 'vendor-motion', test: /node_modules[\\/](framer-motion|motion-dom|motion-utils)/},
+              {name: 'vendor-leaflet', test: /node_modules[\\/]leaflet/},
+            ],
+          },
+        },
+      },
+    },
+    preview: {
+      port: Number(process.env.PORT || 6000),
+      host: '0.0.0.0',
     },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.

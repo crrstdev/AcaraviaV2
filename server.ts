@@ -12,7 +12,8 @@ app.get('/api/health', (_req, res) => {
 });
 
 async function startServer() {
-  const port = Number(process.env.PORT || 3000);
+  const defaultPort = process.env.NODE_ENV === 'production' ? 6000 : 3000;
+  const port = Number(process.env.PORT || defaultPort);
 
   if (process.env.NODE_ENV === 'production') {
     const distDir = path.resolve(process.cwd(), 'dist');
